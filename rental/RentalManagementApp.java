@@ -1,13 +1,44 @@
 package rental;
 
+import java.util.Scanner;
+
 public class RentalManagementApp {
     public static void main(String[] args) {
-        RentalProperty prop1 = new RentalProperty("Selamawit Bekele", 8500.0, 12, "Bole-Apt-2B", 17000.0);
-        RentalProperty prop2 = new RentalProperty("Dawit Tadesse", 12000.0, 6, "Kazanchis-Shop-4", 12000.0);
-        RentalProperty prop3 = new RentalProperty("Hanna Kebede", 6500.0, 12, "CMC-Studio-1A", 6500.0);
+        Scanner scanner = new Scanner(System.in);
 
-        System.out.println(prop1.dispRentalInfo());
-        System.out.println(prop2.dispRentalInfo());
-        System.out.println(prop3.dispRentalInfo());
+        System.out.print("How many rental records do you want to enter? ");
+        int count = scanner.nextInt();
+        scanner.nextLine(); // Consume leftover newline
+
+        RentalProperty[] properties = new RentalProperty[count];
+
+        for (int i = 0; i < count; i++) {
+            System.out.println("\n--- Enter Details for Rental #" + (i + 1) + " ---");
+
+            System.out.print("Enter tenant name: ");
+            String tenantName = scanner.nextLine();
+
+            System.out.print("Enter property unit: ");
+            String propertyUnit = scanner.nextLine();
+
+            System.out.print("Enter monthly rent: ");
+            double monthlyRent = scanner.nextDouble();
+
+            System.out.print("Enter lease months: ");
+            int leaseMonths = scanner.nextInt();
+
+            System.out.print("Enter paid amount: ");
+            double paidAmount = scanner.nextDouble();
+            scanner.nextLine(); // Consume leftover newline for next iteration
+
+            properties[i] = new RentalProperty(tenantName, monthlyRent, leaseMonths, propertyUnit, paidAmount);
+        }
+
+        System.out.println("\n=== Rental Summary ===");
+        for (int i = 0; i < properties.length; i++) {
+            System.out.println(properties[i].dispRentalInfo());
+        }
+
+        scanner.close();
     }
 }
